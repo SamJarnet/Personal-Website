@@ -6,4 +6,4 @@ pandas==3.0.3
 python-dotenv==1.2.2
 python_bcrypt==0.3.2
 pytickersymbols==1.17.10
-yfinance==1.0
+yfinance==1.8.0

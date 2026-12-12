@@ -2,6 +2,10 @@ import io
 import pandas as pd
 import requests
 
+# Exchange suffixes Yahoo uses for the markets scraped below (and neighbours that
+# show up in their index tables, e.g. Airbus is listed in the DAX as AIR.PA)
+YAHOO_SUFFIXES = (".L", ".PA", ".DE", ".AS", ".BR", ".MI", ".MC", ".SW", ".F")
+
 
 def get_yfinance_index_tickers():
     index_configs = [
@@ -59,7 +63,12 @@ def get_yfinance_index_tickers():
                 raw_tickers = df[ticker_col].dropna().astype(str).tolist()
 
                 for ticker in raw_tickers:
-                    clean_ticker = ticker.strip().replace(".", "-").split()[0]
+                    clean_ticker = ticker.strip().split()[0].upper()
+
+                    if any(clean_ticker.endswith(s) for s in YAHOO_SUFFIXES):
+                        formatted_tickers.append(f"{clean_ticker}\n")
+                        continue
+                    clean_ticker = clean_ticker.replace(".", "-")
                     formatted_tickers.append(f"{clean_ticker}{config['suffix']}\n")
                 break
 

@@ -52,6 +52,63 @@
   .td-range-input { width: 100%; accent-color: var(--td-accent); }
   .td-pos { color: var(--td-green); }
   .td-neg { color: var(--td-red); }
+  .td-table tr.td-click { cursor: pointer; }
+  .td-table tr.td-click:hover td { background: var(--td-surf); }
+
+  /* Admin: intel (analyst snapshot, insider trades, news sidebar) */
+  #td-admin-intel { margin-top: 18px; }
+  .td-sec-hdr { display:flex; align-items:center; justify-content:space-between; margin: 16px 0 8px; }
+  .td-sec-hdr h4 { margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--td-sub); }
+  /* Market tab layout: news sidebar on the right in admin mode */
+  .td-market-grid { display:grid; grid-template-columns: minmax(0,1fr); gap:20px; align-items:start; }
+  .td-market-grid.has-side { grid-template-columns: minmax(0,1fr) 300px; }
+  @media (max-width: 1100px) { .td-market-grid.has-side { grid-template-columns: minmax(0,1fr); } }
+  #td-news-side { position:sticky; top:12px; background:var(--td-surf); border:1px solid var(--td-border); border-radius:var(--td-r); }
+  #td-news-side .td-side-hdr { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid var(--td-border); }
+  #td-news-side .td-side-hdr h4 { margin:0; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--td-sub); }
+  .td-icon-btn { background:none; border:none; color:var(--td-sub); cursor:pointer; font-size:13px; padding:0 2px; }
+  .td-icon-btn:hover { color:var(--td-text); }
+  .td-news-list { max-height: calc(100vh - 160px); overflow-y:auto; }
+  .td-news-list > .td-muted { display:block; padding:12px; }
+  .td-news-item { display:block; padding:10px 12px; border-bottom:1px solid var(--td-border); text-decoration:none; color:var(--td-text); }
+  .td-news-item:last-child { border-bottom:none; }
+  .td-news-item:hover { background: var(--td-bg); }
+  .td-news-item:hover .td-news-title { color:#58a6ff; }
+  .td-news-title { font-size:12.5px; font-weight:500; line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .td-news-meta { color:var(--td-sub); font-size:10.5px; margin-top:4px; }
+  .td-muted { color: var(--td-sub); font-size:12px; }
+
+  /* Admin: watchlist */
+  .td-wl-form { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .td-wl-form input, .td-wl-form select { background:var(--td-bg); color:var(--td-text); border:1px solid var(--td-border); border-radius:3px; padding:6px 8px; font-family:var(--td-font-mono); font-size:12px; }
+  .td-range-bar { position:relative; width:80px; height:4px; background:var(--td-border); border-radius:2px; display:inline-block; vertical-align:middle; }
+  .td-range-bar span { position:absolute; top:-3px; width:2px; height:10px; background:var(--td-text); }
+  .td-alert-row td { background: rgba(210,153,34,.08); }
+  .td-badge { font-size:10px; font-weight:700; padding:2px 6px; border-radius:8px; border:1px solid var(--td-yellow); color:var(--td-yellow); }
+  .td-x { background:none; border:none; color:var(--td-sub); cursor:pointer; font-size:14px; }
+  .td-x:hover { color: var(--td-red); }
+  #td-watch-btn { margin-left:0; }
+  #td-watch-btn.watching { border-color: var(--td-yellow); color: var(--td-yellow); }
+
+  /* Admin: sync progress */
+  .td-bf-list { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:8px; }
+  .td-bf-item { background:var(--td-surf); border:1px solid var(--td-border); border-radius:var(--td-r); padding:9px 12px; display:flex; gap:10px; align-items:flex-start; }
+  .td-bf-mark { font-weight:700; width:14px; text-align:center; flex-shrink:0; }
+  .td-bf-rule { font-size:12px; }
+  .td-bf-detail { color:var(--td-sub); font-size:11px; font-family:var(--td-font-mono); margin-top:2px; }
+  .td-ctrl .td-sep { width:1px; height:18px; background:var(--td-border); margin:0 6px; }
+  .td-ctrl select, .td-params select.td-sel { background:var(--td-surf); color:var(--td-text); border:1px solid var(--td-border); border-radius:14px; padding:4px 10px; font-size:12px; }
+  .td-pill.toggle.on { color:var(--td-text); border-color:var(--td-yellow); }
+  .td-table th.sorted-asc::after { content:' ▲'; font-size:9px; }
+  .td-table th.sorted-desc::after { content:' ▼'; font-size:9px; }
+  .td-preset-row { display:flex; gap:4px; margin-bottom:12px; }
+  .td-preset-row select { flex:1; min-width:0; }
+  .td-preset-row button { padding:4px 8px; }
+  .td-pf-grid { display:grid; grid-template-columns: minmax(0,1fr) 280px; gap:16px; align-items:start; }
+  @media (max-width: 900px) { .td-pf-grid { grid-template-columns: 1fr; } }
+  #td-sync-box { display:none; background:var(--td-surf); border:1px solid var(--td-border); border-radius:var(--td-r); padding:8px 12px; margin-bottom:12px; }
+  .td-progress { height:4px; background:var(--td-border); border-radius:2px; margin-top:6px; overflow:hidden; }
+  .td-progress div { height:100%; width:0; background:var(--td-accent); transition: width .4s; }
 </style>
 {% endblock %}
 
@@ -60,6 +117,7 @@
   <div id="td-topbar">
     <input id="td-ticker" type="text" value="AAPL" placeholder="TICKER" autocomplete="off" onkeydown="if(event.key==='Enter')tdSearch()"/>
     <button id="td-search-btn" onclick="tdSearch()">Load</button>
+    <button id="td-watch-btn" class="td-admin-ctrl-btn admin-only" data-display="inline-block" style="display:none;" onclick="tdToggleWatch()">☆ Watch</button>
     <span id="td-status">Enter a ticker and press Load</span>
     <button id="admin-login-btn" class="td-admin-ctrl-btn">🔒 Admin Login</button>
   </div>
@@ -67,14 +125,17 @@
   <div id="td-tabs">
     <!-- PUBLIC USER TABS -->
     <button id="td-tab-btn-market" class="td-tab active" onclick="tdTab('market', this)">Market Data</button>
-    <button id="td-tab-btn-backtest" class="td-tab" onclick="tdTab('backtest', this)">Signal Bot Backtest</button>
+    <button id="td-tab-btn-backtest" class="td-tab public-only" onclick="tdTab('backtest', this)">Signal Bot Backtest</button>
     <!-- RESTRICTED ADMIN TABS -->
     <button id="td-tab-btn-screener" class="td-tab admin-only" style="display:none;" onclick="tdTab('screener', this)">Stock Screener</button>
-    <button id="td-tab-btn-activity" class="td-tab admin-only" style="display:none;" onclick="tdTab('activity', this)">Interesting Activity</button>
+    <button id="td-tab-btn-watchlist" class="td-tab admin-only" style="display:none;" onclick="tdTab('watchlist', this); tdLoadWatchlist(); tdLoadEarnings()">Watchlist</button>
+    <button id="td-tab-btn-portfolio" class="td-tab admin-only" style="display:none;" onclick="tdTab('portfolio', this); tdLoadPortfolio()">Portfolio</button>
   </div>
 
   <!-- PUBLIC: MARKET DATA -->
   <div id="td-market" class="td-panel active">
+   <div class="td-market-grid" id="td-market-grid">
+    <div>
     <div class="td-co-hdr">
       <div id="td-co-name">—</div>
       <div id="td-co-sector"></div>
@@ -82,17 +143,62 @@
     </div>
     <div class="td-ctrl">
       <span style="color:var(--td-sub);font-size:12px;margin-right:6px;">Period:</span>
+      <button class="td-pill admin-only" data-display="inline-block" style="display:none;" onclick="tdPeriod('1D',this)">1D</button>
+      <button class="td-pill admin-only" data-display="inline-block" style="display:none;" onclick="tdPeriod('1W',this)">1W</button>
       <button class="td-pill" onclick="tdPeriod('1M',this)">1M</button>
       <button class="td-pill" onclick="tdPeriod('3M',this)">3M</button>
       <button class="td-pill" onclick="tdPeriod('6M',this)">6M</button>
       <button class="td-pill active" onclick="tdPeriod('1Y',this)">1Y</button>
       <button class="td-pill" onclick="tdPeriod('2Y',this)">2Y</button>
       <button class="td-pill" onclick="tdPeriod('5Y',this)">5Y</button>
+      <span class="td-sep admin-only" data-display="inline-block" style="display:none;"></span>
+      <button class="td-pill toggle admin-only" data-display="inline-block" style="display:none;" id="tog-vol" onclick="tdToggleOverlay('vol')">Volume</button>
+      <button class="td-pill toggle admin-only" data-display="inline-block" style="display:none;" id="tog-sma50" onclick="tdToggleOverlay('sma50')">SMA 50</button>
+      <button class="td-pill toggle admin-only" data-display="inline-block" style="display:none;" id="tog-sma200" onclick="tdToggleOverlay('sma200')">SMA 200</button>
+      <span class="td-sep admin-only" data-display="inline-block" style="display:none;"></span>
+      <select id="td-bench" class="admin-only" data-display="inline-block" style="display:none;" onchange="tdSetBench(this.value)" title="Compare against an index, rebased to the same start">
+        <option value="">Compare: none</option>
+        <option value="^FTSE">vs FTSE 100</option>
+        <option value="^FTMC">vs FTSE 250</option>
+        <option value="^GSPC">vs S&amp;P 500</option>
+        <option value="^STOXX50E">vs Euro Stoxx 50</option>
+      </select>
+      <span class="td-muted admin-only" data-display="inline" style="display:none; margin-left:auto; font-size:11px;">Drag across the chart to measure a move</span>
     </div>
     <div class="td-chart-wrap">
-      <canvas id="td-mchart"></canvas>
+      <canvas id="td-mchart" style="touch-action: pan-y;"></canvas>
     </div>
     <div class="td-stats-grid" id="td-stats"></div>
+
+    <!-- ADMIN ONLY: analyst snapshot + insider trades for the loaded ticker -->
+    <div id="td-admin-intel" class="admin-only" style="display:none;">
+      <div class="td-sec-hdr"><h4>Analyst Snapshot</h4></div>
+      <div class="td-stats-grid" id="td-analyst" style="max-width:none; grid-template-columns:repeat(4, minmax(0,1fr));"><span class="td-muted">Load a ticker…</span></div>
+      <div class="td-sec-hdr">
+        <h4>Buffett Balance Sheet Check <span id="td-bf-score" style="text-transform:none; letter-spacing:0;"></span></h4>
+      </div>
+      <div class="td-bf-list" id="td-bf"><span class="td-muted">Load a ticker…</span></div>
+      <div class="td-sec-hdr">
+        <h4>Insider Trades <span id="td-insider-signal"></span></h4>
+      </div>
+      <div class="td-table-wrap">
+        <table class="td-table">
+          <thead><tr><th>Date</th><th>Insider</th><th>Position</th><th>Transaction</th><th>Shares</th><th>Value</th></tr></thead>
+          <tbody id="td-insider-body"><tr><td colspan="6" class="td-muted">Load a ticker…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+
+    <!-- ADMIN ONLY: news sidebar -->
+    <aside id="td-news-side" class="admin-only" style="display:none;">
+      <div class="td-side-hdr">
+        <h4>Latest News</h4>
+        <button class="td-icon-btn" onclick="tdLoadNews(tdSym)" title="Refresh news">⟳</button>
+      </div>
+      <div class="td-news-list" id="td-news"><span class="td-muted">Load a ticker…</span></div>
+    </aside>
+   </div>
   </div>
 
   <!-- PUBLIC: BACKTEST ENGINE -->
@@ -125,25 +231,34 @@
     <div style="display: flex; gap: 20px;">
       <div class="td-params" style="min-width: 260px;">
         <h4 style="margin-top:0;">Quant Filters</h4>
+        <div class="td-preset-row">
+          <select id="td-preset" class="td-sel" onchange="tdApplyPreset(this.value)"><option value="">Presets…</option></select>
+          <button class="td-pill" onclick="tdSavePreset()" title="Save current filters">💾</button>
+          <button class="td-pill" onclick="tdDeletePreset()" title="Delete selected preset">🗑</button>
+        </div>
         <div class="td-range-box">
           <div class="td-range-hdr"><span>Min Rating</span><span class="td-pos" id="lbl_rating">4</span></div>
           <input type="range" class="td-range-input" id="filter_rating" min="0" max="7" step="1" value="4">
         </div>
+        <div class="td-range-box" title="Hide stocks with fewer metrics than this (investment trusts often have only 1–2)">
+          <div class="td-range-hdr"><span>Min Metrics Available</span><span><span id="lbl_mindata">5</span>/7</span></div>
+          <input type="range" class="td-range-input" id="filter_mindata" min="1" max="7" step="1" value="5">
+        </div>
         <div class="td-range-box">
-          <div class="td-range-hdr"><span>Wiggle Room %</span><span id="lbl_wiggle">0</span></div>
+          <div class="td-range-hdr"><span>Wiggle Room</span><span><span id="lbl_wiggle">0</span>%</span></div>
           <input type="range" class="td-range-input" id="filter_wiggle" min="0" max="25" step="1" value="0">
         </div>
         <div class="td-range-box">
-          <div class="td-range-hdr"><span>Gross Margin &gt;</span><span id="lbl_gm">30</span>%</div>
+          <div class="td-range-hdr"><span>Gross Margin &gt;</span><span><span id="lbl_gm">30</span>%</span></div>
           <input type="range" class="td-range-input" id="filter_gm" min="0" max="100" value="30">
         </div>
         <div class="td-range-box">
-          <div class="td-range-hdr"><span>ROCE &gt;</span><span id="lbl_roce">15</span>%</div>
+          <div class="td-range-hdr"><span>ROCE &gt;</span><span><span id="lbl_roce">15</span>%</span></div>
           <input type="range" class="td-range-input" id="filter_roce" min="0" max="100" value="15">
         </div>
         <div class="td-range-box">
-          <div class="td-range-hdr"><span>FCF &gt;</span>$<span id="lbl_fcf">1.0</span>B</div>
-          <input type="range" class="td-range-input" id="filter_fcf" min="0" max="50" step="0.5" value="1.0">
+          <div class="td-range-hdr"><span>FCF &gt;</span><span>$<span id="lbl_fcf">0</span>B</span></div>
+          <input type="range" class="td-range-input" id="filter_fcf" min="0" max="50" step="0.5" value="0">
         </div>
         <div class="td-range-box">
           <div class="td-range-hdr"><span>Debt/Eq &lt;</span><span id="lbl_de">0.5</span></div>
@@ -157,6 +272,12 @@
           <div class="td-range-hdr"><span>P/E &lt;</span><span id="lbl_pe">20</span></div>
           <input type="range" class="td-range-input" id="filter_pe" min="1" max="100" value="20">
         </div>
+        <div class="td-range-box" title="Buffett balance-sheet rules: cash > debt, liabilities/equity < 0.8, no preferred stock, growing retained earnings, buybacks. 0 = off">
+          <div class="td-range-hdr"><span>Min Buffett Score</span><span><span id="lbl_buffett">0</span>/5</span></div>
+          <input type="range" class="td-range-input" id="filter_buffett" min="0" max="5" step="1" value="0">
+        </div>
+        <button id="filter_notrusts" class="td-pill toggle" style="width:100%; margin-bottom:8px;" onclick="tdToggleTrusts()"
+                title="Hide investment trusts and closed-ended funds (no staff of their own, run by an outside manager)">Investment trusts: shown</button>
         <button id="btnRunScreen" onclick="tdRunScreen()" style="width:100%;">Execute Search</button>
       </div>
 
@@ -164,6 +285,13 @@
         <div class="td-ctrl">
           <button id="btnEditTickers" class="td-pill" onclick="tdToggleTickerModal()">✏️ Edit Tickers</button>
           <button id="btnUpdateCache" class="td-pill" onclick="tdUpdateCache()">🔄 Sync Cache</button>
+          <button class="td-pill" onclick="tdExportScreen()">⬇ Export CSV</button>
+          <span id="td-screen-count" class="td-muted"></span>
+        </div>
+
+        <div id="td-sync-box">
+          <div class="td-muted"><span id="td-sync-msg">Idle</span> <span id="td-sync-err" class="td-neg"></span></div>
+          <div class="td-progress"><div id="td-sync-bar"></div></div>
         </div>
 
         <div id="td-ticker-modal" style="display: none; background: var(--td-surf); padding: 12px; margin-bottom: 12px; border: 1px solid var(--td-border);">
@@ -173,14 +301,21 @@
         </div>
 
         <div class="td-table-wrap">
-          <table class="td-table">
+          <table class="td-table" id="td-screen-table">
             <thead>
               <tr>
-                <th>Ticker</th><th>Name</th><th>Rating</th><th>GM</th><th>ROCE</th><th>FCF</th><th>D/E</th><th>PEGY</th><th>P/E</th><th>Yield</th><th>MoS</th><th>Insider</th>
+                <th data-key="symbol">Ticker</th><th data-key="name">Name</th><th data-key="rating_rank" title="Checks passed out of those with data. Missing metrics are left out rather than failed.">Rating</th>
+                <th data-key="gross_margin">GM</th><th data-key="roce">ROCE</th><th data-key="fcf">FCF</th>
+                <th data-key="debt_equity">D/E</th><th data-key="pegy">PEGY</th><th data-key="pe">P/E</th>
+                <th data-key="dividend_yield">Yield</th><th data-key="margin_of_safety">MoS</th>
+                <th data-key="mom_3m" title="3-month price return">3M</th><th data-key="mom_12m" title="12-month price return">12M</th>
+                <th data-key="off_high" title="Distance below 52-week high">vs High</th>
+                <th data-key="buffett_rank" title="Buffett balance-sheet check: cash > debt, liabilities/equity < 0.8, no preferred stock, growing retained earnings, buybacks">Buffett</th>
+                <th data-key="insider">Insider</th>
               </tr>
             </thead>
             <tbody id="screenerResultsTable">
-              <tr><td colspan="12" style="text-align:center; color: var(--td-sub);">Run search to calculate...</td></tr>
+              <tr><td colspan="16" style="text-align:center; color: var(--td-sub);">Run search to calculate...</td></tr>
             </tbody>
           </table>
         </div>
@@ -188,30 +323,121 @@
     </div>
   </div>
 
-  <!-- ADMIN ONLY: INTERESTING ACTIVITY -->
-  <div id="td-activity" class="td-panel admin-only" style="display:none;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-      <h4 style="margin: 0;">Significant Insider Radar</h4>
-      <button class="td-pill active" onclick="tdLoadInterestingActivity()">🔄 Refresh</button>
+  <!-- ADMIN ONLY: WATCHLIST -->
+  <div id="td-watchlist" class="td-panel admin-only" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h4 style="margin:0;">Watchlist &amp; Price Alerts</h4>
+      <div class="td-ctrl" style="margin:0;">
+        <span id="td-alert-msg" class="td-muted"></span>
+        <button class="td-pill" onclick="tdCheckAlerts(false)" title="Check targets now and push any new alerts to your phone">🔔 Check &amp; notify</button>
+        <button class="td-pill" onclick="tdCheckAlerts(true)" title="Send a test push notification">Test push</button>
+        <button class="td-pill active" onclick="tdLoadWatchlist(); tdLoadEarnings()">🔄 Refresh</button>
+      </div>
+    </div>
+    <div class="td-wl-form">
+      <input id="wl-sym" placeholder="TICKER" style="width:90px;" onkeydown="if(event.key==='Enter')tdAddWatch()"/>
+      <select id="wl-dir" title="Alert when price goes…">
+        <option value="below">Alert ≤</option>
+        <option value="above">Alert ≥</option>
+      </select>
+      <input id="wl-target" placeholder="Target price" type="number" step="any" style="width:110px;"/>
+      <input id="wl-note" placeholder="Note (thesis, reason…)" style="width:240px;"/>
+      <button class="td-pill active" onclick="tdAddWatch()">+ Add / Update</button>
+      <span id="wl-msg" class="td-muted"></span>
     </div>
     <div class="td-table-wrap">
       <table class="td-table">
         <thead>
-          <tr><th>Date</th><th>Ticker</th><th>Company</th><th>Insider</th><th>Shares</th></tr>
+          <tr><th>Ticker</th><th>Ccy</th><th>Price</th><th>Day</th><th>52W Range</th><th>Target</th><th>To Target</th><th>Note</th><th>Added</th><th></th></tr>
         </thead>
-        <tbody id="td-activity-table-body">
-          <tr><td colspan="5" style="text-align:center;">Loading activity...</td></tr>
+        <tbody id="td-wl-body">
+          <tr><td colspan="10" style="text-align:center;" class="td-muted">Loading…</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="td-sec-hdr"><h4>Upcoming Earnings <span class="td-muted" style="text-transform:none; letter-spacing:0;">(watchlist + portfolio)</span></h4></div>
+    <div class="td-table-wrap" style="max-width:600px;">
+      <table class="td-table">
+        <thead><tr><th>Date</th><th>In</th><th>Ticker</th><th>EPS Est.</th><th>From</th></tr></thead>
+        <tbody id="td-earn-body"><tr><td colspan="5" class="td-muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ADMIN ONLY: PAPER PORTFOLIO -->
+  <div id="td-portfolio" class="td-panel admin-only" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h4 style="margin:0;">Paper Portfolio <span class="td-muted">(values in £)</span></h4>
+      <div class="td-ctrl" style="margin:0;">
+        <label class="td-muted" title="Replace all existing lots with the file's contents instead of adding to them">
+          <input type="checkbox" id="pf-replace"> replace existing
+        </label>
+        <button class="td-pill" onclick="tdEl('pf-file').click()" title="Columns: symbol, shares, cost (per share), and optionally date and note">⬆ Import CSV</button>
+        <input type="file" id="pf-file" accept=".csv,text/csv" style="display:none;" onchange="tdImportPortfolio(this)">
+        <button class="td-pill" onclick="tdExportPortfolio()">⬇ Export CSV</button>
+        <button class="td-pill active" onclick="tdLoadPortfolio()">🔄 Refresh</button>
+      </div>
+    </div>
+    <div class="td-wl-form">
+      <input id="pf-sym" placeholder="TICKER" style="width:90px;"/>
+      <input id="pf-shares" placeholder="Shares" type="number" step="any" style="width:90px;"/>
+      <input id="pf-cost" placeholder="Cost / share" type="number" step="any" style="width:110px;" title="In the ticker's own quote currency: pence for .L tickers"/>
+      <input id="pf-date" type="date" title="Purchase date (used for dividends received)"/>
+      <input id="pf-note" placeholder="Note" style="width:180px;"/>
+      <button class="td-pill active" onclick="tdAddLot()">+ Add Lot</button>
+      <span id="pf-msg" class="td-muted"></span>
+    </div>
+    <div class="td-stats-grid" id="td-pf-summary" style="max-width:none; margin:0 0 14px;"></div>
+    <div class="td-pf-grid">
+      <div class="td-table-wrap" style="margin:0;">
+        <table class="td-table">
+          <thead><tr><th>Ticker</th><th>Shares</th><th>Cost</th><th>Price</th><th>Value</th><th>P&amp;L</th><th>P&amp;L %</th><th>Day</th><th>Divs Rec'd</th><th>Bought</th><th>Note</th><th></th></tr></thead>
+          <tbody id="td-pf-body"><tr><td colspan="12" class="td-muted">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="td-chart-wrap" style="height:280px;"><canvas id="td-pf-chart"></canvas></div>
     </div>
   </div>
 </div>
 
 <script>
-const TC = { text:'#e1e7ed', sub:'#768390', border:'#262c36', surf:'#131720', green:'#2da44e', red:'#f85149', accent:'#3971a5' };
-let tdSym = null, tdPer = '1Y', tdMChart = null, tdBChart = null;
+const TC = { text:'#e1e7ed', sub:'#768390', border:'#262c36', surf:'#131720', green:'#2da44e', red:'#f85149', accent:'#3971a5', yellow:'#d29922' };
+let tdSym = null, tdPer = '1Y', tdMChart = null, tdBChart = null, tdQuote = null;
 
 function tdEl(id){ return document.getElementById(id); }
+
+/* UK date display. Data stays ISO (YYYY-MM-DD) everywhere; only what's shown changes.
+   "2026-12-10" → "10/12/2026", "2026-12-10 14:30[:00]" → "10/12/2026 14:30" */
+function tdUk(v){
+  if (!v) return v ?? '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(String(v));
+  return m ? `${m[3]}/${m[2]}/${m[1]}${m[4] ? ' ' + m[4] : ''}` : String(v);
+}
+
+/* ── Currency formatting ── */
+const CCY_SYM = { USD:'$', GBP:'£', EUR:'€', JPY:'¥', CAD:'C$', AUD:'A$', HKD:'HK$', CHF:'CHF ', SEK:'kr ', DKK:'kr ', NOK:'kr ' };
+const isPence = c => c === 'GBp' || c === 'GBX';
+function tdFmtNum(v, d=2){ return Number(v).toLocaleString(undefined, { minimumFractionDigits:d, maximumFractionDigits:d }); }
+function tdFmtPrice(v, ccy, d=2){
+  if (v == null) return '—';
+  if (isPence(ccy)) return tdFmtNum(v, d) + 'p';
+  return (CCY_SYM[ccy] ?? (ccy ? ccy + ' ' : '')) + tdFmtNum(v, d);
+}
+function tdCcyLabel(ccy){ return isPence(ccy) ? 'pence' : (ccy || ''); }
+// Market cap is reported in the main unit (pounds, not pence)
+function tdFmtBig(v, ccy){
+  if (v == null) return '—';
+  const c = isPence(ccy) ? 'GBP' : ccy, sym = CCY_SYM[c] ?? (c ? c + ' ' : '');
+  return v >= 1e12 ? sym + (v/1e12).toFixed(2) + 'T' : sym + (v/1e9).toFixed(1) + 'B';
+}
+function tdGbp(v, signed=false){
+  if (v == null) return '—';
+  const sign = signed && v > 0 ? '+' : (v < 0 ? '-' : '');
+  return sign + '£' + tdFmtNum(Math.abs(v));
+}
+function tdPct(v, d=2){ return v == null ? '—' : `<span class="${v >= 0 ? 'td-pos' : 'td-neg'}">${v > 0 ? '+' : ''}${Number(v).toFixed(d)}%</span>`; }
+function tdSigned(v, html){ return v == null ? '—' : `<span class="${v >= 0 ? 'td-pos' : 'td-neg'}">${html}</span>`; }
 
 function tdTab(name, el){
   document.querySelectorAll('.td-panel').forEach(p => p.style.display = 'none');
@@ -222,26 +448,35 @@ function tdTab(name, el){
 
 function tdPeriod(p, el){
   tdPer = p;
-  document.querySelectorAll('#td-market .td-pill').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#td-market .td-ctrl .td-pill:not(.toggle)').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   if (tdSym) tdFetchHistory(tdSym, tdPer);
 }
 
 function tdBaseChart(labels, datasets, yLabel=''){
-  const step = Math.max(1, Math.floor(labels.length / 8));
-  const sparse = labels.map((l,i) => i % step === 0 ? l.slice(0,7) : '');
+  // Labels are "YYYY-MM-DD" or, for intraday data, "YYYY-MM-DD HH:MM".
+  // Pick an axis format to suit the span; tooltips still show the full label.
+  const first = labels[0] || '', last = labels[labels.length - 1] || '';
+  const intraday = first.length > 10;
+  const spanDays = (new Date(last.slice(0,10)) - new Date(first.slice(0,10))) / 864e5;
+  // UK order: DD/MM for short spans, MM/YYYY for long ones
+  const dm = l => `${l.slice(8,10)}/${l.slice(5,7)}`;
+  const tickFmt = l => intraday ? (spanDays < 1 ? l.slice(11) : dm(l))
+                               : (spanDays < 200 ? dm(l) : `${l.slice(5,7)}/${l.slice(0,4)}`);
   return {
     type: 'line',
-    data: { labels: sparse, datasets },
+    data: { labels, datasets },
     options: {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode:'index', intersect:false },
       plugins: {
         legend: { labels: { color: TC.text, boxWidth:8, font:{size:10} } },
-        tooltip: { backgroundColor: TC.surf, borderColor: TC.border, borderWidth:1, titleColor: TC.sub, bodyColor: TC.text }
+        tooltip: { backgroundColor: TC.surf, borderColor: TC.border, borderWidth:1, titleColor: TC.sub, bodyColor: TC.text,
+                   callbacks: { title: items => items.length ? tdUk(items[0].label) : '' } }
       },
       scales: {
-        x: { grid:{color:TC.border+'55'}, ticks:{color:TC.sub, maxRotation:0} },
+        x: { grid:{color:TC.border+'55'}, ticks:{color:TC.sub, maxRotation:0, autoSkip:true, maxTicksLimit:8,
+             callback: function(v){ return tickFmt(this.getLabelForValue(v)); } } },
         y: { grid:{color:TC.border+'55'}, ticks:{color:TC.sub}, title:{ display: !!yLabel, text: yLabel, color: TC.sub } }
       }
     }
@@ -258,7 +493,8 @@ async function tdSearch(targetTicker){
     const q = await fetch(`/api/trading/quote/${sym}`).then(r => { if(!r.ok) throw new Error('Not found'); return r.json(); });
     tdRenderQuote(q);
     await tdFetchHistory(sym, tdPer);
-    tdEl('td-status').textContent = 'Updated ' + new Date().toLocaleTimeString();
+    tdEl('td-status').textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB');
+    if (tdIsAdmin()) { tdLoadIntel(sym); tdUpdateWatchBtn(); }
   } catch(e) {
     tdEl('td-status').textContent = 'Error: ' + e.message;
   }
@@ -267,19 +503,29 @@ async function tdSearch(targetTicker){
 function tdRenderQuote(q){
   tdEl('td-co-name').textContent = q.longName || q.shortName || q.symbol || '—';
   tdEl('td-co-sector').textContent = [q.sector, q.industry].filter(Boolean).join(' · ');
-  tdEl('td-co-price').textContent = q.currentPrice != null ? '$' + q.currentPrice.toFixed(2) : '—';
+  tdEl('td-co-price').textContent = tdFmtPrice(q.currentPrice, q.currency);
 
-  if (q.currentPrice != null && q.previousClose != null) {
+  tdQuote = q;
+  const chgEl = tdEl('td-co-chg');
+  chgEl.textContent = '';  // admin: filled in by tdFetchHistory for the selected period
+  if (!tdIsAdmin() && q.currentPrice != null && q.previousClose) {
+    // Public view: the original simple day change
     const chg = q.currentPrice - q.previousClose, pct = chg / q.previousClose * 100;
-    const el = tdEl('td-co-chg');
-    el.textContent = (chg >= 0 ? '▲ ' : '▼ ') + Math.abs(chg).toFixed(2) + ' (' + Math.abs(pct).toFixed(2) + '%)';
-    el.style.color = chg >= 0 ? TC.green : TC.red;
+    chgEl.textContent = (chg >= 0 ? '▲ ' : '▼ ') + Math.abs(chg).toFixed(2) + ' (' + Math.abs(pct).toFixed(2) + '%)';
+    chgEl.style.color = chg >= 0 ? TC.green : TC.red;
   }
 
+  let dayChg = null;
+  if (q.currentPrice != null && q.previousClose) {
+    const pct = (q.currentPrice - q.previousClose) / q.previousClose * 100;
+    dayChg = `<span style="color:${pct >= 0 ? TC.green : TC.red}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span>`;
+  }
+
+  const P = v => v == null ? null : tdFmtPrice(v, q.currency);
   const rows = [
-    ['Open', q.open], ['Day Low', q.dayLow], ['Day High', q.dayHigh],
-    ['52W Low', q.fiftyTwoWeekLow], ['52W High', q.fiftyTwoWeekHigh],
-    ['Market Cap', q.marketCap ? (q.marketCap/1e9).toFixed(1) + 'B' : null],
+    ...(tdIsAdmin() ? [['Day Change', dayChg]] : []), ['Open', P(q.open)], ['Day Low', P(q.dayLow)], ['Day High', P(q.dayHigh)],
+    ['52W Low', P(q.fiftyTwoWeekLow)], ['52W High', P(q.fiftyTwoWeekHigh)],
+    ['Market Cap', q.marketCap ? tdFmtBig(q.marketCap, q.currency) : null],
   ];
   const cont = tdEl('td-stats'); cont.innerHTML = '';
   for (const [label, v] of rows) {
@@ -289,14 +535,194 @@ function tdRenderQuote(q){
   }
 }
 
-async function tdFetchHistory(sym, period){
-  const d = await fetch(`/api/trading/history/${sym}?period=${period}`).then(r => r.json());
+/* Chart overlays (saved between visits) */
+const tdShow = Object.assign({ vol:true, sma50:false, sma200:false }, JSON.parse(localStorage.getItem('tdOverlays') || '{}'));
+let tdBench = localStorage.getItem('tdBench') || '';
+const BENCH_NAMES = { '^FTSE':'FTSE 100', '^FTMC':'FTSE 250', '^GSPC':'S&P 500', '^STOXX50E':'Euro Stoxx 50' };
+
+function tdSyncOverlayButtons(){
+  for (const k of Object.keys(tdShow)) tdEl('tog-' + k).classList.toggle('on', tdShow[k]);
+  tdEl('td-bench').value = tdBench;
+}
+function tdToggleOverlay(k){
+  tdShow[k] = !tdShow[k];
+  localStorage.setItem('tdOverlays', JSON.stringify(tdShow));
+  tdSyncOverlayButtons();
+  if (tdSym) tdFetchHistory(tdSym, tdPer);
+}
+function tdSetBench(v){
+  tdBench = v;
+  localStorage.setItem('tdBench', v);
+  if (tdSym) tdFetchHistory(tdSym, tdPer);
+}
+
+// Value of `bench` at or before each label in `labels` (labels sort as strings)
+function tdAlign(labels, bench){
+  const out = []; let j = 0, last = null;
+  for (const l of labels) {
+    while (j < bench.labels.length && bench.labels[j] <= l) { last = bench.values[j]; j++; }
+    out.push(last);
+  }
+  return out;
+}
+
+// Public view: the original plain price chart
+async function tdFetchHistorySimple(sym, period){
+  const d = await fetch(`/api/trading/history/${encodeURIComponent(sym)}?period=${period}&sma=0`).then(r => r.json());
   if (d.error || !d.close) return;
+  const ccy = tdQuote ? tdQuote.currency : null;
   const ctx = tdEl('td-mchart').getContext('2d');
   if (tdMChart) tdMChart.destroy();
   tdMChart = new Chart(ctx, tdBaseChart(d.close.labels, [
     { label: sym, data: d.close.values, borderColor: TC.accent, borderWidth:1.5, pointRadius:0 }
-  ], 'Price ($)'));
+  ], `Price (${tdCcyLabel(ccy)})`));
+}
+
+async function tdFetchHistory(sym, period){
+  if (!tdIsAdmin()) return tdFetchHistorySimple(sym, period);
+  const benchReq = tdBench && tdBench !== sym
+    ? fetch(`/api/trading/history/${encodeURIComponent(tdBench)}?period=${period}&sma=0`).then(r => r.json()).catch(() => null)
+    : Promise.resolve(null);
+  const d = await fetch(`/api/trading/history/${encodeURIComponent(sym)}?period=${period}`).then(r => r.json());
+  if (d.error || !d.close) return;
+  const labels = d.close.labels, vals = d.close.values;
+  const ccy = tdQuote ? tdQuote.currency : null;
+  // 1D is measured against yesterday's close (the usual "today" change); other spans from their first close
+  const start = (period === '1D' && tdQuote && tdQuote.previousClose) ? tdQuote.previousClose : vals[0];
+  const end = (tdQuote && tdQuote.currentPrice != null) ? tdQuote.currentPrice : vals[vals.length - 1];
+
+  const chg = end - start, pct = chg / start * 100, up = chg >= 0;
+  const el = tdEl('td-co-chg');
+  el.textContent = `${up ? '▲' : '▼'} ${tdFmtPrice(Math.abs(chg), ccy)} (${Math.abs(pct).toFixed(2)}%) ${period}`;
+  el.style.color = up ? TC.green : TC.red;
+
+  const lineColor = up ? TC.green : TC.red;
+  // Keep price at index 0 and the start line at index 1: the price fill targets dataset 1
+  const datasets = [
+    { label: sym, data: vals, borderColor: lineColor, fill: { target: 1, above: TC.green + '22', below: TC.red + '22' }, borderWidth:1.5, pointRadius:0 },
+    { label: `${period} start (${tdFmtPrice(start, ccy)})`, data: vals.map(() => start), borderColor: TC.sub, borderWidth:1, borderDash:[4,4], pointRadius:0, fill:false },
+  ];
+
+  const b = await benchReq;
+  if (b && b.close && b.close.values.length) {
+    const aligned = tdAlign(labels, b.close);
+    const base = aligned.find(v => v != null);
+    if (base) {
+      const benchEnd = aligned[aligned.length - 1];
+      const bPct = (benchEnd / base - 1) * 100;
+      datasets.push({ label: `${BENCH_NAMES[tdBench] || tdBench} rebased (${bPct >= 0 ? '+' : ''}${bPct.toFixed(1)}%)`,
+        data: aligned.map(v => v == null ? null : v / base * vals[0]), borderColor: '#a371f7', borderWidth:1.2, pointRadius:0, fill:false });
+    }
+  }
+  if (tdShow.sma50 && d.sma50) datasets.push({ label:'SMA 50', data: d.sma50.values, borderColor: TC.yellow, borderWidth:1, pointRadius:0, fill:false });
+  if (tdShow.sma200 && d.sma200) datasets.push({ label:'SMA 200', data: d.sma200.values, borderColor: '#58a6ff', borderWidth:1, pointRadius:0, fill:false });
+  if (tdShow.vol && d.volume) {
+    // Align volume to the price labels (both come from the same frame, but be safe)
+    const vol = tdAlign(labels, d.volume);
+    datasets.push({ type:'bar', label:'Volume', data: vol, yAxisID:'yv', backgroundColor: TC.sub + '55', barPercentage:1, categoryPercentage:1, order: 1 });
+  }
+
+  const cfg = tdBaseChart(labels, datasets, `Price (${tdCcyLabel(ccy)})`);
+  if (tdShow.vol) {
+    const maxVol = Math.max(...(d.volume ? d.volume.values : [0]), 1);
+    // Bars use the bottom quarter of the chart
+    cfg.options.scales.yv = { display:false, beginAtZero:true, max: maxVol * 4, grid:{ display:false } };
+  }
+  cfg.plugins = [tdRangePlugin];
+  const ctx = tdEl('td-mchart').getContext('2d');
+  if (tdMChart) tdMChart.destroy();
+  tdMChart = new Chart(ctx, cfg);
+}
+
+/* ── Drag-to-measure on the admin price chart ──
+   Drag across the chart to shade a range and show the price change between its
+   two ends. A plain click clears it. Reads the price series (dataset 0). */
+const tdRangePlugin = {
+  id: 'tdRange',
+  afterDatasetsDraw(chart){
+    const sel = chart.$range;
+    if (!sel || sel.a === sel.b) return;
+    const i0 = Math.min(sel.a, sel.b), i1 = Math.max(sel.a, sel.b);
+    const vals = chart.data.datasets[0].data, labels = chart.data.labels;
+    const p0 = vals[i0], p1 = vals[i1];
+    if (p0 == null || p1 == null) return;
+    const { ctx, chartArea: { top, bottom, left, right }, scales: { x, y } } = chart;
+    const x0 = x.getPixelForValue(i0), x1 = x.getPixelForValue(i1);
+    const up = p1 >= p0, col = up ? TC.green : TC.red;
+    const ccy = tdQuote ? tdQuote.currency : null;
+
+    ctx.save();
+    // Shaded band + edge lines + end-point dots
+    ctx.fillStyle = col + '1f';
+    ctx.fillRect(x0, top, x1 - x0, bottom - top);
+    ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(x0, top); ctx.lineTo(x0, bottom); ctx.moveTo(x1, top); ctx.lineTo(x1, bottom); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = col;
+    for (const [px, pv] of [[x0, p0], [x1, p1]]) { ctx.beginPath(); ctx.arc(px, y.getPixelForValue(pv), 3.5, 0, Math.PI * 2); ctx.fill(); }
+
+    // Summary box
+    const chg = p1 - p0, pct = chg / p0 * 100;
+    const l0 = labels[i0], l1 = labels[i1];
+    let span;
+    if (l0.length > 10) {  // intraday: show hours/minutes
+      const mins = Math.round((new Date(l1.replace(' ', 'T')) - new Date(l0.replace(' ', 'T'))) / 60000);
+      span = mins >= 1440 ? `${Math.round(mins / 1440)}d` : mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
+    } else {
+      const days = Math.round((new Date(l1) - new Date(l0)) / 864e5);
+      span = days >= 365 ? `${(days / 365.25).toFixed(1)}y` : `${days}d`;
+    }
+    const lines = [
+      { t: `${up ? '▲' : '▼'} ${tdFmtPrice(Math.abs(chg), ccy)}  (${up ? '+' : '-'}${Math.abs(pct).toFixed(2)}%)`, c: col, f: '600 13px ' },
+      { t: `${tdFmtPrice(p0, ccy)} → ${tdFmtPrice(p1, ccy)}`, c: TC.text, f: '11px ' },
+      { t: `${tdUk(l0)} → ${tdUk(l1)} · ${span}`, c: TC.sub, f: '11px ' },
+    ];
+    const font = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    let w = 0;
+    for (const l of lines) { ctx.font = l.f + font; w = Math.max(w, ctx.measureText(l.t).width); }
+    const pad = 8, lh = 16, bw = w + pad * 2, bh = lines.length * lh + pad * 2 - 2;
+    const bx = Math.min(Math.max((x0 + x1) / 2 - bw / 2, left + 4), right - bw - 4), by = top + 6;
+    ctx.fillStyle = TC.surf + 'f0'; ctx.strokeStyle = col;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 4); ctx.fill(); ctx.stroke();
+    ctx.textBaseline = 'top';
+    lines.forEach((l, i) => { ctx.font = l.f + font; ctx.fillStyle = l.c; ctx.fillText(l.t, bx + pad, by + pad + i * lh); });
+    ctx.restore();
+  }
+};
+
+let tdDragging = false;
+function tdIdxAt(e){
+  const c = tdMChart, r = c.canvas.getBoundingClientRect();
+  const px = Math.min(Math.max(e.clientX - r.left, c.chartArea.left), c.chartArea.right);
+  const i = Math.round(c.scales.x.getValueForPixel(px));
+  return Math.min(Math.max(i, 0), c.data.labels.length - 1);
+}
+function tdInitRangeDrag(){
+  const cv = tdEl('td-mchart');
+  const active = () => tdIsAdmin() && tdMChart && tdMChart.config.plugins.includes(tdRangePlugin);
+  cv.addEventListener('pointerdown', e => {
+    if (!active() || e.button !== 0) return;
+    tdDragging = true;
+    cv.setPointerCapture(e.pointerId);
+    const i = tdIdxAt(e);
+    tdMChart.$range = { a: i, b: i };
+    tdMChart.options.plugins.tooltip.enabled = false;  // tooltip would cover the box while dragging
+    tdMChart.update('none');
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!tdDragging || !active()) return;
+    const i = tdIdxAt(e);
+    if (i !== tdMChart.$range.b) { tdMChart.$range.b = i; tdMChart.draw(); }
+  });
+  const end = () => {
+    if (!tdDragging) return;
+    tdDragging = false;
+    if (!active()) return;
+    if (tdMChart.$range && tdMChart.$range.a === tdMChart.$range.b) tdMChart.$range = null;  // plain click clears
+    tdMChart.options.plugins.tooltip.enabled = true;
+    tdMChart.update('none');
+  };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
 }
 
 async function tdRunBacktest(){
@@ -354,6 +780,7 @@ function loginAsAdmin() {
       sessionStorage.setItem("adminToken", password);
       alert("Admin mode active!");
       checkAdminStatus();
+      if (tdSym) tdSearch(tdSym);
     } else alert("Invalid password!");
   });
 }
@@ -363,11 +790,21 @@ function checkAdminStatus() {
   const adminElements = document.querySelectorAll(".admin-only");
   const loginBtn = tdEl("admin-login-btn");
 
+  // Public-only features (the backtest) are hidden in admin mode
+  const btTab = tdEl("td-tab-btn-backtest");
+  btTab.style.display = token ? "none" : "";
+  if (token && btTab.classList.contains("active")) tdTab('market', tdEl('td-tab-btn-market'));
+
+  tdEl("td-market-grid").classList.toggle("has-side", !!token);
+
   if (token) {
-    adminElements.forEach(el => el.style.display = "block");
+    // Panels stay hidden until their tab is clicked; everything else becomes visible
+    adminElements.forEach(el => { if (!el.classList.contains("td-panel")) el.style.display = el.dataset.display || "block"; });
     loginBtn.innerText = "✕ Exit Admin";
     loginBtn.onclick = logoutAdmin;
     loginBtn.className = "td-admin-ctrl-btn admin-active";
+    tdLoadWatchlist();
+    if (document.readyState !== 'loading') tdLoadPresets();
   } else {
     adminElements.forEach(el => el.style.display = "none");
     loginBtn.innerText = "🔒 Admin Login";
@@ -382,36 +819,144 @@ function logoutAdmin() {
   window.location.reload();
 }
 
+/* ── Screener: run, sort, export, presets ── */
+const SCREEN_FILTERS = ["gm", "roce", "fcf", "de", "pegy", "pe", "rating", "mindata", "buffett", "wiggle"];
+let tdScreenRows = [], tdScreenSort = { key: 'rating_rank', dir: -1 };
+
+function tdScreenFilters(){
+  const f = {};
+  SCREEN_FILTERS.forEach(k => f[k] = parseFloat(tdEl(`filter_${k}`).value));
+  f.notrusts = tdEl('filter_notrusts').classList.contains('on') ? 1 : 0;  // saved with presets
+  return f;
+}
+
+function tdSetTrusts(hide){
+  const b = tdEl('filter_notrusts');
+  b.classList.toggle('on', !!hide);
+  b.textContent = hide ? 'Investment trusts: hidden' : 'Investment trusts: shown';
+}
+function tdToggleTrusts(){
+  tdSetTrusts(!tdEl('filter_notrusts').classList.contains('on'));
+  if (tdScreenRows.length) tdRunScreen();
+}
+
 async function tdRunScreen() {
   const tbody = tdEl("screenerResultsTable");
-  tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;">Scanning...</td></tr>`;
+  tbody.innerHTML = `<tr><td colspan="16" style="text-align:center;">Scanning...</td></tr>`;
+  const f = tdScreenFilters();
   const body = {
-    min_gm: parseFloat(tdEl("filter_gm").value),
-    min_roce: parseFloat(tdEl("filter_roce").value),
-    min_fcf: parseFloat(tdEl("filter_fcf").value),
-    max_debt_equity: parseFloat(tdEl("filter_de").value),
-    max_pegy: parseFloat(tdEl("filter_pegy").value),
-    max_pe: parseFloat(tdEl("filter_pe").value),
-    min_rating: parseInt(tdEl("filter_rating").value),
-    wiggle_room: parseFloat(tdEl("filter_wiggle").value)
+    min_gm: f.gm, min_roce: f.roce, min_fcf: f.fcf, max_debt_equity: f.de,
+    max_pegy: f.pegy, max_pe: f.pe, min_rating: f.rating, min_data: f.mindata, wiggle_room: f.wiggle,
+    hide_trusts: !!f.notrusts, min_buffett: f.buffett,
   };
   const res = await fetch("/api/trading/screen", {
     method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)
   }).then(r => r.json());
-  
-  tbody.innerHTML = "";
-  (res.results || []).forEach(r => {
+  tdScreenRows = res.results || [];
+  tdRenderScreen();
+}
+
+// Numeric value for sorting: "5/7" → 5, "—"/null → null (always sorted last)
+function tdSortVal(v){
+  if (v == null || v === '—') return null;
+  if (typeof v === 'number') return v;
+  const m = /^(-?[\d.]+)\/\d+$/.exec(v);
+  if (m) return parseFloat(m[1]);
+  return v;
+}
+
+function tdRenderScreen(){
+  const { key, dir } = tdScreenSort;
+  const rows = [...tdScreenRows].sort((a, b) => {
+    const x = tdSortVal(a[key]), y = tdSortVal(b[key]);
+    if (x == null) return y == null ? 0 : 1;
+    if (y == null) return -1;
+    // Mixed column (numbers and text): numbers first
+    if (typeof x !== typeof y) return typeof x === 'number' ? -1 : 1;
+    return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * dir;
+  });
+  document.querySelectorAll('#td-screen-table th').forEach(th => {
+    th.classList.toggle('sorted-asc', th.dataset.key === key && dir === 1);
+    th.classList.toggle('sorted-desc', th.dataset.key === key && dir === -1);
+  });
+  tdEl('td-screen-count').textContent = tdScreenRows.length ? `${tdScreenRows.length} match${tdScreenRows.length === 1 ? '' : 'es'}` : '';
+
+  const tbody = tdEl("screenerResultsTable");
+  tbody.innerHTML = rows.length ? "" : `<tr><td colspan="16" style="text-align:center;" class="td-muted">No matches.</td></tr>`;
+  const u = (v, suf) => v === '—' || v == null ? '—' : v + suf;
+  rows.forEach(r => {
     const tr = document.createElement("tr");
-    tr.onclick = () => { tdTab('market', tdEl('td-tab-btn-market')); tdSearch(r.symbol); };
+    tr.className = 'td-click';
+    tr.onclick = () => tdOpenTicker(r.symbol);
     tr.innerHTML = `
-      <td style="color:var(--td-accent); font-weight:bold; cursor:pointer;">${r.symbol}</td>
-      <td>${r.name}</td><td>${r.rating}</td><td>${r.gross_margin}%</td>
-      <td>${r.roce}%</td><td>$${r.fcf}B</td><td>${r.debt_equity}</td>
-      <td>${r.pegy}</td><td>${r.pe}</td><td>${r.dividend_yield}%</td>
-      <td>${r.margin_of_safety}%</td><td>${r.insider}</td>
-    `;
+      <td style="color:var(--td-accent); font-weight:bold;">${esc(r.symbol)}</td>
+      <td>${esc(r.name)}${r.trust ? ' <span class="td-muted" style="font-size:9px; border:1px solid var(--td-border); border-radius:6px; padding:0 4px;">TRUST</span>' : ''}</td>
+      <td title="${r.missing.length ? 'No data: ' + esc(r.missing.join(', ')) : 'All 7 metrics available'}">${r.rating}${r.missing.length ? '<span class="td-muted">*</span>' : ''}</td><td>${u(r.gross_margin, '%')}</td>
+      <td>${u(r.roce, '%')}</td><td>${r.fcf === '—' ? '—' : r.fcf + 'B'}</td><td>${r.debt_equity}</td>
+      <td>${tdPegyCell(r)}</td>
+      <td${r.pe_ignored ? ` title="Ignored: ${esc(r.pe_ignored)}" class="td-muted"` : (r.pe_est ? ' title="Estimated from net income / shares"' : '')}>${r.pe_est && r.pe !== '—' ? '~' + r.pe : r.pe}</td><td>${u(r.dividend_yield, '%')}</td>
+      <td>${r.margin_of_safety === '—' ? '—' : tdPct(r.margin_of_safety, 1)}</td>
+      <td>${tdPct(r.mom_3m, 1)}</td><td>${tdPct(r.mom_12m, 1)}</td><td>${r.off_high == null ? '—' : r.off_high + '%'}</td>
+      <td title="${esc(r.buffett_detail)}">${r.buffett}</td>
+      <td>${esc(r.insider)}</td>`;
     tbody.appendChild(tr);
   });
+}
+
+// PEGY cell: "~0.85" when estimated, a dash (with the reason on hover) when not meaningful
+function tdPegyCell(r){
+  if (r.pegy_ignored) return `<span class="td-muted" title="Ignored: ${esc(r.pegy_ignored)}">—</span>`;
+  if (r.pegy_est && r.pegy !== '—') return `<span title="Estimated: no growth figure from Yahoo, used ${esc(r.pegy_est)}">~${r.pegy}</span>`;
+  return r.pegy;
+}
+
+function tdExportScreen(){
+  if (!tdScreenRows.length) { alert('Run a search first.'); return; }
+  const cols = [...document.querySelectorAll('#td-screen-table th')].map(th => [th.dataset.key, th.textContent.replace(/[▲▼]/g, '').trim()]);
+  const cell = v => { v = (v == null || v === '—') ? '' : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+  const lines = [cols.map(c => cell(c[1])).join(',')];
+  // Export in the order currently shown
+  const shown = [...tdEl('screenerResultsTable').rows].map(tr => tr.cells[0].textContent);
+  const bySym = Object.fromEntries(tdScreenRows.map(r => [r.symbol, r]));
+  const EXPORT_AS = { rating_rank: 'rating', buffett_rank: 'buffett' };  // export the "4/5" text, not the sort key
+  shown.forEach(sym => { const r = bySym[sym]; if (r) lines.push(cols.map(c => cell(r[EXPORT_AS[c[0]] || c[0]])).join(',')); });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+  a.download = `screener_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+let tdPresets = {};
+async function tdLoadPresets(selected){
+  const d = await tdAdminFetch('/api/trading/admin/presets').catch(() => ({}));
+  tdPresets = d.presets || {};
+  const sel = tdEl('td-preset');
+  sel.innerHTML = '<option value="">Presets…</option>' + Object.keys(tdPresets).sort()
+    .map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  if (selected) sel.value = selected;
+}
+function tdApplyPreset(name){
+  const p = tdPresets[name];
+  if (!p) return;
+  for (const [k, v] of Object.entries(p)) {
+    if (k === 'notrusts') { tdSetTrusts(v); continue; }
+    const s = tdEl(`filter_${k}`), l = tdEl(`lbl_${k}`);
+    if (s && v != null) { s.value = v; if (l) l.innerText = s.value; }
+  }
+}
+async function tdSavePreset(){
+  const name = prompt('Preset name:', tdEl('td-preset').value || '');
+  if (!name) return;
+  const d = await tdAdminFetch('/api/trading/admin/presets', { method:'POST', body: JSON.stringify({ name, filters: tdScreenFilters() }) });
+  if (d.error) { alert(d.error); return; }
+  tdLoadPresets(name.trim());
+}
+async function tdDeletePreset(){
+  const name = tdEl('td-preset').value;
+  if (!name || !confirm(`Delete preset "${name}"?`)) return;
+  await tdAdminFetch(`/api/trading/admin/presets?name=${encodeURIComponent(name)}`, { method:'DELETE' });
+  tdLoadPresets();
 }
 
 function tdToggleTickerModal() {
@@ -439,30 +984,397 @@ function tdUpdateCache() {
   const token = sessionStorage.getItem("adminToken") || "";
   fetch("/api/trading/update_screener_data", {
     method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Token": token }
-  }).then(r => r.json()).then(d => alert(d.message));
+  }).then(r => r.json()).then(d => { tdEl("td-sync-msg").textContent = d.message; tdPollSync(); });
 }
 
-async function tdLoadInterestingActivity() {
-  const tbody = tdEl('td-activity-table-body');
-  const res = await fetch('/api/trading/interesting_activity').then(r => r.json());
+document.addEventListener("DOMContentLoaded", () => {
+  SCREEN_FILTERS.forEach(k => {
+    const s = tdEl(`filter_${k}`), l = tdEl(`lbl_${k}`);
+    if (s && l) s.oninput = () => l.innerText = s.value;
+  });
+  document.querySelectorAll('#td-screen-table th').forEach(th => th.onclick = () => {
+    const k = th.dataset.key;
+    // Text columns start A→Z, numbers start high→low
+    tdScreenSort = tdScreenSort.key === k ? { key: k, dir: -tdScreenSort.dir } : { key: k, dir: ['symbol','name','insider'].includes(k) ? 1 : -1 };
+    tdRenderScreen();
+  });
+  tdSyncOverlayButtons();
+  tdInitRangeDrag();
+  checkAdminStatus();
+  if (tdIsAdmin()) { tdPollSync(); tdLoadPresets(); }
+});
+
+/* ── Admin extras: news, analyst snapshot, watchlist, sync progress ── */
+function tdIsAdmin(){ return !!sessionStorage.getItem("adminToken"); }
+
+function esc(v){
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function tdAdminFetch(url, opts = {}){
+  opts.headers = Object.assign({ "Content-Type": "application/json", "X-Admin-Token": sessionStorage.getItem("adminToken") || "" }, opts.headers || {});
+  const r = await fetch(url, opts);
+  if (r.status === 401) { sessionStorage.removeItem("adminToken"); checkAdminStatus(); throw new Error("Admin session expired"); }
+  return r.json();
+}
+
+function tdOpenTicker(sym){
+  tdTab('market', tdEl('td-tab-btn-market'));
+  tdSearch(sym);
+}
+
+async function tdLoadIntel(sym){
+  if (!sym) return;
+  const an = tdEl('td-analyst');
+  an.innerHTML = '<span class="td-muted">Loading…</span>';
+
+  tdAdminFetch(`/api/trading/admin/analyst/${encodeURIComponent(sym)}`).then(a => {
+    if (a.error) { an.innerHTML = `<span class="td-muted">${esc(a.error)}</span>`; return; }
+    const f = (v, d=2) => v == null ? '—' : Number(v).toFixed(d);
+    const ccy = tdQuote ? tdQuote.currency : null;
+    const fp = v => v == null ? '—' : tdFmtPrice(v, ccy);
+    const up = a.upside_pct == null ? '—' : `<span class="${a.upside_pct >= 0 ? 'td-pos' : 'td-neg'}">${a.upside_pct > 0 ? '+' : ''}${a.upside_pct}%</span>`;
+    const rows = [
+      ['Consensus', a.recommendation ? `${esc(a.recommendation)}${a.analysts ? ` <span class="td-muted">(${a.analysts})</span>` : ''}` : '—'],
+      ['Mean Target', fp(a.target_mean)],
+      ['Target Range', a.target_low != null ? `<span style="white-space:nowrap; font-size:13px;">${fp(a.target_low)} – ${fp(a.target_high)}</span>` : '—'],
+      ['Implied Upside', up],
+      ['Next Earnings', a.next_earnings ? `${tdUk(a.next_earnings)} <span class="td-muted">(${a.days_to_earnings}d)</span>` : '—'],
+      ['Ex-Dividend', a.ex_dividend ? tdUk(a.ex_dividend) : '—'],
+      ['Beta', f(a.beta)],
+      ['Short % Float', a.short_pct_float != null ? a.short_pct_float + '%' : '—'],
+    ];
+    an.innerHTML = rows.map(([l, v]) => `<div class="td-stat-card"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+  }).catch(e => an.innerHTML = `<span class="td-muted">${esc(e.message)}</span>`);
+
+  tdLoadNews(sym);
+  tdLoadInsider(sym);
+  tdLoadBuffett(sym);
+}
+
+async function tdLoadBuffett(sym){
+  const box = tdEl('td-bf'), score = tdEl('td-bf-score');
+  box.innerHTML = '<span class="td-muted">Loading…</span>'; score.textContent = '';
+  const d = await tdAdminFetch(`/api/trading/admin/buffett/${encodeURIComponent(sym)}`).catch(e => ({ error: e.message }));
+  if (d.error) { box.innerHTML = `<span class="td-muted">${esc(d.error)}</span>`; return; }
+  const amt = v => {  // balance-sheet sized numbers: 1.2B / 340M
+    if (v == null) return 'n/a';
+    const sym = CCY_SYM[d.currency] ?? (d.currency ? d.currency + ' ' : '');
+    const a = Math.abs(v), sign = v < 0 ? '-' : '';
+    return sign + sym + (a >= 1e9 ? (a/1e9).toFixed(2) + 'B' : a >= 1e6 ? (a/1e6).toFixed(0) + 'M' : tdFmtNum(a, 0));
+  };
+  const detail = r => {
+    const v = r.values;
+    switch (r.rule) {
+      case 'Cash > debt (excl. leases)': return `cash ${amt(v.cash)} · debt ${amt(v.debt)}`;
+      case 'Liabilities / equity < 0.8': return v.ratio == null ? 'negative or missing equity' : `ratio ${v.ratio.toFixed(2)}`;
+      case 'No preferred stock': return v.preferred ? `preferred ${amt(v.preferred)}` : 'none';
+      case 'Retained earnings growing': return `${amt(v.previous)} → ${amt(v.latest)}`;
+      case 'Has bought back shares': {
+        const parts = [];
+        if (v.treasury) parts.push(`treasury ${v.treasury >= 1e6 ? amt(v.treasury) : tdFmtNum(v.treasury, 0) + ' shares'}`);
+        if (v.shares_now && v.shares_prev) {
+          const chg = (v.shares_now / v.shares_prev - 1) * 100;
+          parts.push(`share count ${chg > 0 ? '+' : ''}${chg.toFixed(1)}%`);
+        }
+        return parts.join(' · ') || 'no treasury stock';
+      }
+    }
+    return '';
+  };
+  box.innerHTML = d.rules.map(r => {
+    const mark = r.pass === null ? '<span class="td-muted">–</span>' : r.pass ? '<span class="td-pos">✓</span>' : '<span class="td-neg">✗</span>';
+    return `<div class="td-bf-item"><div class="td-bf-mark">${mark}</div>
+      <div><div class="td-bf-rule">${esc(r.rule)}</div><div class="td-bf-detail">${esc(detail(r))}</div></div></div>`;
+  }).join('');
+  const cls = d.score === d.out_of ? 'td-pos' : d.score <= d.out_of / 2 ? 'td-neg' : 'td-muted';
+  score.innerHTML = `<span class="${cls}">· ${d.score}/${d.out_of}</span> <span class="td-muted">(${esc(tdUk(d.date))}, ${esc(d.currency || '')})</span>`;
+}
+
+// "2026-12-11 16:48" (UTC) → "3h ago"
+function tdAgo(published){
+  if (!published) return '';
+  const t = new Date(published.replace(' ', 'T') + 'Z');
+  if (isNaN(t)) return tdUk(published);
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return m + 'm ago';
+  if (m < 1440) return Math.round(m / 60) + 'h ago';
+  if (m < 10080) return Math.round(m / 1440) + 'd ago';
+  return t.toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+}
+
+async function tdLoadNews(sym){
+  if (!sym) return;
+  const news = tdEl('td-news');
+  news.innerHTML = '<span class="td-muted">Loading…</span>';
+  const d = await tdAdminFetch(`/api/trading/admin/news/${encodeURIComponent(sym)}`).catch(e => ({ error: e.message }));
+  const items = d.news || [];
+  if (!items.length) { news.innerHTML = `<span class="td-muted">${esc(d.error || 'No recent news.')}</span>`; return; }
+  // Summary shows as a hover tooltip to keep the list compact
+  news.innerHTML = items.map(n => `
+    <a class="td-news-item" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" title="${esc(n.summary || n.title)}">
+      <div class="td-news-title">${esc(n.title)}</div>
+      <div class="td-news-meta">${esc(n.publisher || '')}${n.published ? ' · ' + esc(tdAgo(n.published)) : ''}</div>
+    </a>`).join('');
+}
+
+async function tdLoadInsider(sym){
+  const body = tdEl('td-insider-body'), sig = tdEl('td-insider-signal');
+  body.innerHTML = '<tr><td colspan="6" class="td-muted">Loading…</td></tr>';
+  sig.innerHTML = '';
+  const d = await fetch(`/api/trading/insider/${encodeURIComponent(sym)}`).then(r => r.json()).catch(e => ({ error: e.message }));
+  if (d.error) { body.innerHTML = `<tr><td colspan="6" class="td-muted">${esc(d.error)}</td></tr>`; return; }
+  if (d.signal && d.signal !== '—') {
+    const cls = d.signal === 'Buying' ? 'td-pos' : d.signal === 'Selling' ? 'td-neg' : 'td-muted';
+    sig.innerHTML = `<span class="${cls}" style="text-transform:none;">· net ${esc(d.signal.toLowerCase())} (6m)</span>`;
+  }
+  const tx = (d.transactions || []).slice(0, 12);
+  if (!tx.length) { body.innerHTML = '<tr><td colspan="6" class="td-muted">No insider transactions reported.</td></tr>'; return; }
+  body.innerHTML = tx.map(t => {
+    const text = t.Text || t.Transaction || '';
+    const cls = /sale|sold|sell/i.test(text) ? 'td-neg' : /buy|bought|purchase/i.test(text) ? 'td-pos' : '';
+    return `<tr>
+      <td>${esc(tdUk(t['Start Date']))}</td><td style="font-family:var(--td-font-sans);">${esc(t.Insider || '')}</td>
+      <td class="td-muted" style="font-family:var(--td-font-sans);">${esc(t.Position || '')}</td>
+      <td class="${cls}" style="font-family:var(--td-font-sans);">${esc(text) || '—'}</td>
+      <td>${t.Shares != null ? Number(t.Shares).toLocaleString() : '—'}</td>
+      <td>${t.Value ? Number(t.Value).toLocaleString(undefined, { maximumFractionDigits:0 }) : '—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* Watchlist */
+let tdWatchSet = new Set();
+
+function tdUpdateWatchBtn(){
+  const b = tdEl('td-watch-btn');
+  const on = tdSym && tdWatchSet.has(tdSym);
+  b.textContent = on ? '★ Watching' : '☆ Watch';
+  b.classList.toggle('watching', !!on);
+}
+
+async function tdToggleWatch(){
+  if (!tdSym) { tdEl('td-status').textContent = 'Load a ticker first'; return; }
+  const d = tdWatchSet.has(tdSym)
+    ? await tdAdminFetch(`/api/trading/admin/watchlist?symbol=${encodeURIComponent(tdSym)}`, { method: 'DELETE' })
+    : await tdAdminFetch('/api/trading/admin/watchlist', { method: 'POST', body: JSON.stringify({ symbol: tdSym }) });
+  tdRenderWatchlist(d.watchlist || []);
+}
+
+async function tdAddWatch(){
+  const symbol = tdEl('wl-sym').value.trim().toUpperCase();
+  if (!symbol) return;
+  tdEl('wl-msg').textContent = 'Saving…';
+  const d = await tdAdminFetch('/api/trading/admin/watchlist', { method: 'POST', body: JSON.stringify({
+    symbol, target_price: tdEl('wl-target').value || null, direction: tdEl('wl-dir').value, note: tdEl('wl-note').value
+  })}).catch(e => ({ error: e.message }));
+  tdEl('wl-msg').textContent = d.error ? 'Error: ' + d.error : '';
+  if (!d.error) { ['wl-sym','wl-target','wl-note'].forEach(id => tdEl(id).value = ''); tdRenderWatchlist(d.watchlist || []); }
+}
+
+async function tdRemoveWatch(sym){
+  const d = await tdAdminFetch(`/api/trading/admin/watchlist?symbol=${encodeURIComponent(sym)}`, { method: 'DELETE' });
+  tdRenderWatchlist(d.watchlist || []);
+}
+
+async function tdLoadWatchlist(){
+  tdEl('td-wl-body').innerHTML = '<tr><td colspan="10" style="text-align:center;" class="td-muted">Fetching quotes…</td></tr>';
+  const d = await tdAdminFetch('/api/trading/admin/watchlist').catch(e => ({ error: e.message }));
+  if (d.error) { tdEl('td-wl-body').innerHTML = `<tr><td colspan="10" class="td-neg">${esc(d.error)}</td></tr>`; return; }
+  tdRenderWatchlist(d.watchlist || []);
+}
+
+function tdRenderWatchlist(rows){
+  tdWatchSet = new Set(rows.map(r => r.symbol));
+  tdUpdateWatchBtn();
+  const tbody = tdEl('td-wl-body');
+  if (!rows.length) { tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;" class="td-muted">Watchlist is empty: add a ticker above or press ☆ Watch on a loaded ticker.</td></tr>'; return; }
+
+  const alerts = rows.filter(r => r.alert).length;
+  const tab = tdEl('td-tab-btn-watchlist');
+  tab.textContent = alerts ? `Watchlist (${alerts} 🔔)` : 'Watchlist';
+
   tbody.innerHTML = '';
-  (res.activity || []).forEach(item => {
+  rows.forEach(r => {
     const tr = document.createElement('tr');
+    tr.className = 'td-click' + (r.alert ? ' td-alert-row' : '');
+    tr.onclick = () => tdOpenTicker(r.symbol);
+    const day = r.change_pct == null ? '—' : `<span class="${r.change_pct >= 0 ? 'td-pos' : 'td-neg'}">${r.change_pct > 0 ? '+' : ''}${r.change_pct}%</span>`;
+    const range = r.range_pos == null ? '—' : `<span class="td-range-bar" title="${r.range_pos}% of 52W range"><span style="left:${Math.min(100, Math.max(0, r.range_pos))}%"></span></span>`;
+    const target = r.target_price == null ? '—' : `${r.direction === 'above' ? '≥' : '≤'} ${tdFmtPrice(r.target_price, r.currency)}`;
+    const toTgt = r.alert ? '<span class="td-badge">HIT</span>' : (r.to_target_pct == null ? '—' : `${r.to_target_pct > 0 ? '+' : ''}${r.to_target_pct}%`);
     tr.innerHTML = `
-      <td>${item.date}</td><td style="color:var(--td-accent); font-weight:bold;">${item.symbol}</td>
-      <td>${item.name}</td><td>${item.insider}</td>
-      <td class="td-pos">+${Number(item.shares).toLocaleString()}</td>
-    `;
+      <td style="color:var(--td-accent); font-weight:bold;">${esc(r.symbol)}</td>
+      <td class="td-muted">${esc(r.currency || '')}</td>
+      <td>${r.price != null ? tdFmtPrice(r.price, r.currency) : (r.error ? '<span class="td-neg">err</span>' : '—')}</td>
+      <td>${day}</td><td>${range}</td><td>${target}</td><td>${toTgt}</td>
+      <td style="font-family:var(--td-font-sans); max-width:240px;">${esc(r.note)}</td>
+      <td class="td-muted">${esc(tdUk(r.added))}</td>
+      <td><button class="td-x" title="Remove">✕</button></td>`;
+    tr.querySelector('.td-x').onclick = (e) => { e.stopPropagation(); tdRemoveWatch(r.symbol); };
     tbody.appendChild(tr);
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  ["gm", "roce", "fcf", "de", "pegy", "pe", "rating", "wiggle"].forEach(k => {
-    const s = tdEl(`filter_${k}`), l = tdEl(`lbl_${k}`);
-    if (s && l) s.oninput = () => l.innerText = s.value;
+/* Sync progress */
+let tdSyncTimer = null;
+async function tdPollSync(){
+  clearTimeout(tdSyncTimer);
+  const s = await tdAdminFetch('/api/trading/admin/sync_status').catch(() => null);
+  if (!s || s.error) return;
+  const box = tdEl('td-sync-box');
+  if (s.running || s.last_run) box.style.display = 'block';
+  tdEl('td-sync-msg').textContent = s.running ? s.message : `Last sync: ${s.last_run ? tdUk(s.last_run) : 'never'}${s.message ? ' · ' + s.message : ''}`;
+  tdEl('td-sync-err').textContent = s.errors.length ? `${s.errors.length} error(s)` : '';
+  tdEl('td-sync-err').title = s.errors.join('\n');
+  tdEl('td-sync-bar').style.width = (s.running ? s.percent : (s.last_run ? 100 : 0)) + '%';
+  if (s.running) tdSyncTimer = setTimeout(tdPollSync, 2000);
+}
+
+/* Earnings calendar */
+async function tdLoadEarnings(){
+  const body = tdEl('td-earn-body');
+  body.innerHTML = '<tr><td colspan="5" class="td-muted">Loading…</td></tr>';
+  const d = await tdAdminFetch('/api/trading/admin/earnings').catch(e => ({ error: e.message }));
+  if (d.error) { body.innerHTML = `<tr><td colspan="5" class="td-neg">${esc(d.error)}</td></tr>`; return; }
+  const rows = d.earnings || [];
+  if (!rows.length) { body.innerHTML = '<tr><td colspan="5" class="td-muted">No upcoming earnings dates found.</td></tr>'; return; }
+  body.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.className = 'td-click' + (r.days <= 7 ? ' td-alert-row' : '');
+    tr.onclick = () => tdOpenTicker(r.symbol);
+    tr.innerHTML = `<td>${esc(tdUk(r.date))}</td><td>${r.days === 0 ? 'today' : r.days + 'd'}</td>
+      <td style="color:var(--td-accent); font-weight:bold;">${esc(r.symbol)}</td>
+      <td>${r.eps_estimate != null ? r.eps_estimate.toFixed(2) : '—'}</td><td class="td-muted">${esc(r.source)}</td>`;
+    tdEl('td-earn-body').appendChild(tr);
   });
-  checkAdminStatus();
-});
+}
+
+/* Push alerts */
+async function tdCheckAlerts(test){
+  const msg = tdEl('td-alert-msg');
+  msg.textContent = test ? 'Sending…' : 'Checking…';
+  const d = await tdAdminFetch('/api/trading/admin/alerts/check', { method:'POST', body: JSON.stringify({ test }) })
+    .catch(e => ({ error: e.message }));
+  msg.textContent = d.error ? 'Error: ' + d.error : d.message;
+  msg.className = d.error ? 'td-neg' : 'td-muted';
+}
+
+/* Paper portfolio */
+let tdPfChart = null;
+const PF_COLORS = ['#3971a5','#2da44e','#d29922','#a371f7','#f85149','#58a6ff','#db61a2','#3fb950','#e3b341','#768390'];
+
+async function tdLoadPortfolio(){
+  tdEl('td-pf-body').innerHTML = '<tr><td colspan="12" class="td-muted">Fetching prices…</td></tr>';
+  const d = await tdAdminFetch('/api/trading/admin/portfolio').catch(e => ({ error: e.message }));
+  if (d.error) { tdEl('td-pf-body').innerHTML = `<tr><td colspan="12" class="td-neg">${esc(d.error)}</td></tr>`; return; }
+  tdRenderPortfolio(d);
+}
+
+async function tdImportPortfolio(input){
+  const file = input.files[0];
+  input.value = '';  // allow re-importing the same file
+  if (!file) return;
+  const replace = tdEl('pf-replace').checked;
+  if (replace && !confirm('Replace your whole portfolio with the contents of this file?')) return;
+  const msg = tdEl('pf-msg');
+  msg.textContent = 'Importing…';
+  const d = await tdAdminFetch('/api/trading/admin/portfolio/csv', { method:'POST', body: JSON.stringify({ csv: await file.text(), replace }) })
+    .catch(e => ({ error: e.message }));
+  if (d.error) { msg.textContent = 'Error: ' + d.error; msg.className = 'td-neg'; return; }
+  msg.className = d.errors.length ? 'td-neg' : 'td-muted';
+  msg.textContent = `Imported ${d.imported} lot(s)${d.replaced ? ' (replaced existing)' : ''}` + (d.errors.length ? `, ${d.errors.length} skipped` : '');
+  msg.title = d.errors.join('\n');
+  tdRenderPortfolio(d);
+}
+
+async function tdExportPortfolio(){
+  const r = await fetch('/api/trading/admin/portfolio/csv', { headers: { 'X-Admin-Token': sessionStorage.getItem('adminToken') || '' } });
+  if (!r.ok) { alert('Export failed'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await r.blob());
+  a.download = `portfolio_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function tdAddLot(){
+  const body = {
+    symbol: tdEl('pf-sym').value.trim().toUpperCase(), shares: tdEl('pf-shares').value,
+    cost: tdEl('pf-cost').value, bought: tdEl('pf-date').value, note: tdEl('pf-note').value,
+  };
+  tdEl('pf-msg').textContent = 'Saving…';
+  const d = await tdAdminFetch('/api/trading/admin/portfolio', { method:'POST', body: JSON.stringify(body) }).catch(e => ({ error: e.message }));
+  tdEl('pf-msg').textContent = d.error ? 'Error: ' + d.error : '';
+  if (d.error) return;
+  ['pf-sym','pf-shares','pf-cost','pf-date','pf-note'].forEach(id => tdEl(id).value = '');
+  tdRenderPortfolio(d);
+}
+
+async function tdRemoveLot(id, sym){
+  if (!confirm(`Remove this ${sym} lot?`)) return;
+  const d = await tdAdminFetch(`/api/trading/admin/portfolio?id=${encodeURIComponent(id)}`, { method:'DELETE' });
+  tdRenderPortfolio(d);
+}
+
+function tdRenderPortfolio(d){
+  const s = d.summary, lots = d.lots || [];
+  const sum = tdEl('td-pf-summary');
+  sum.innerHTML = !s ? '' : [
+    ['Value', tdGbp(s.value)],
+    ['Cost Basis', tdGbp(s.cost)],
+    ['Unrealised P&L', tdSigned(s.pnl, tdGbp(s.pnl, true)) + ` <span style="font-size:12px;">${tdPct(s.pnl_pct)}</span>`],
+    ['Today', tdSigned(s.day, tdGbp(s.day, true)) + ` <span style="font-size:12px;">${tdPct(s.day_pct)}</span>`],
+    ['Dividends Received', tdGbp(s.divs_received)],
+    ['Income (trailing 12m)', tdGbp(s.income_ttm) + (s.yield_pct != null ? ` <span class="td-muted" style="font-size:12px;">${s.yield_pct}%</span>` : '')],
+  ].map(([l, v]) => `<div class="td-stat-card"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+
+  const body = tdEl('td-pf-body');
+  if (!lots.length) {
+    body.innerHTML = '<tr><td colspan="12" class="td-muted">No holdings yet. Add a lot above (cost is per share in the quote currency, so pence for .L).</td></tr>';
+  } else {
+    body.innerHTML = '';
+    lots.forEach(l => {
+      const tr = document.createElement('tr');
+      tr.className = 'td-click';
+      tr.onclick = () => tdOpenTicker(l.symbol);
+      tr.innerHTML = `
+        <td style="color:var(--td-accent); font-weight:bold;">${esc(l.symbol)}</td>
+        <td>${tdFmtNum(l.shares, l.shares % 1 ? 4 : 0)}</td>
+        <td>${tdFmtPrice(l.cost, l.currency)}</td>
+        <td>${l.price != null ? tdFmtPrice(l.price, l.currency) : '<span class="td-neg">' + esc(l.error || '—') + '</span>'}</td>
+        <td>${tdGbp(l.value)}</td>
+        <td>${tdSigned(l.pnl, tdGbp(l.pnl, true))}</td><td>${tdPct(l.pnl_pct)}</td>
+        <td>${tdSigned(l.day_pnl, tdGbp(l.day_pnl, true))}</td>
+        <td>${l.divs_received ? tdGbp(l.divs_received) : '—'}</td>
+        <td class="td-muted">${esc(tdUk(l.bought))}</td>
+        <td style="font-family:var(--td-font-sans); max-width:180px;">${esc(l.note)}</td>
+        <td><button class="td-x" title="Remove lot">✕</button></td>`;
+      tr.querySelector('.td-x').onclick = (e) => { e.stopPropagation(); tdRemoveLot(l.id, l.symbol); };
+      body.appendChild(tr);
+    });
+  }
+
+  const alloc = d.allocation || [];
+  if (tdPfChart) { tdPfChart.destroy(); tdPfChart = null; }
+  if (!alloc.length) return;
+  tdPfChart = new Chart(tdEl('td-pf-chart').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+      labels: alloc.map(a => a.symbol),
+      datasets: [{ data: alloc.map(a => a.value), backgroundColor: alloc.map((_, i) => PF_COLORS[i % PF_COLORS.length]), borderColor: TC.surf, borderWidth: 2 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: {
+        legend: { position: 'bottom', labels: { color: TC.text, boxWidth: 8, font: { size: 10 } } },
+        tooltip: { callbacks: { label: c => ` ${c.label}: ${tdGbp(alloc[c.dataIndex].value)} (${alloc[c.dataIndex].weight}%)` } },
+        title: { display: true, text: 'Allocation', color: TC.sub, font: { size: 11 } },
+      },
+    },
+  });
+}
 </script>
 {% endblock %}
