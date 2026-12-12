@@ -295,6 +295,7 @@ def screen_tickers():
         min_rating = int(body.get("min_rating", 4))
         min_data = int(body.get("min_data", 5))  # fewest metrics a stock must have data for
         hide_trusts = bool(body.get("hide_trusts", False))
+        hide_selling = bool(body.get("hide_selling", False))  # insiders net sellers over 6 months
         min_buffett = int(body.get("min_buffett", 0))  # 0 = off
         wiggle_room = float(body.get("wiggle_room", 0))
 
@@ -343,6 +344,9 @@ def screen_tickers():
                 # Missing metrics count as passes for the minimum-rating filter
                 if score + len(missing) < min_rating: continue
 
+                insider = admin_engine.load_insider_summary(symbol)
+                if hide_selling and insider == "Selling": continue
+
                 # Buffett balance-sheet check: rules without data count as passes too
                 buffett = admin_engine.cached_buffett_check(symbol)
                 if min_buffett:
@@ -369,7 +373,7 @@ def screen_tickers():
                     "pe_est": bool(m.get("pe_estimated")),
                     "dividend_yield": round(dy_pct, 2) if dy_pct is not None else "—",
                     "margin_of_safety": round(m["margin_of_safety"], 1) if m["margin_of_safety"] is not None else "—",
-                    "insider": admin_engine.load_insider_summary(symbol),
+                    "insider": insider,
                     **_buffett_cols(buffett),
                     **admin_engine.compute_momentum(symbol),
                 })

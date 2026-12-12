@@ -276,8 +276,10 @@
           <div class="td-range-hdr"><span>Min Buffett Score</span><span><span id="lbl_buffett">0</span>/5</span></div>
           <input type="range" class="td-range-input" id="filter_buffett" min="0" max="5" step="1" value="0">
         </div>
-        <button id="filter_notrusts" class="td-pill toggle" style="width:100%; margin-bottom:8px;" onclick="tdToggleTrusts()"
+        <button id="filter_notrusts" class="td-pill toggle" style="width:100%; margin-bottom:6px;" onclick="tdToggleHide('notrusts')"
                 title="Hide investment trusts and closed-ended funds (no staff of their own, run by an outside manager)">Investment trusts: shown</button>
+        <button id="filter_noselling" class="td-pill toggle" style="width:100%; margin-bottom:8px;" onclick="tdToggleHide('noselling')"
+                title="Hide stocks whose insiders were net sellers over the last 6 months">Insider sellers: shown</button>
         <button id="btnRunScreen" onclick="tdRunScreen()" style="width:100%;">Execute Search</button>
       </div>
 
@@ -439,11 +441,21 @@ function tdGbp(v, signed=false){
 function tdPct(v, d=2){ return v == null ? '—' : `<span class="${v >= 0 ? 'td-pos' : 'td-neg'}">${v > 0 ? '+' : ''}${Number(v).toFixed(d)}%</span>`; }
 function tdSigned(v, html){ return v == null ? '—' : `<span class="${v >= 0 ? 'td-pos' : 'td-neg'}">${html}</span>`; }
 
-function tdTab(name, el){
+// Each tab remembers how far down the page you'd scrolled, so switching away
+// (e.g. to Market Data) and back returns you to the same place
+const tdTabScroll = {};
+let tdCurrentTab = 'market';
+
+function tdTab(name, el, scrollTop){
+  tdTabScroll[tdCurrentTab] = window.scrollY;
   document.querySelectorAll('.td-panel').forEach(p => p.style.display = 'none');
   document.querySelectorAll('.td-tab').forEach(b => b.classList.remove('active'));
   tdEl('td-' + name).style.display = 'block';
   el.classList.add('active');
+  tdCurrentTab = name;
+  // scrollTo lays out the newly shown panel first, so it can run straight away.
+  // "instant": the site CSS sets smooth scrolling, which would visibly animate the jump.
+  window.scrollTo({ top: scrollTop ?? tdTabScroll[name] ?? 0, behavior: 'instant' });
 }
 
 function tdPeriod(p, el){
@@ -826,17 +838,19 @@ let tdScreenRows = [], tdScreenSort = { key: 'rating_rank', dir: -1 };
 function tdScreenFilters(){
   const f = {};
   SCREEN_FILTERS.forEach(k => f[k] = parseFloat(tdEl(`filter_${k}`).value));
-  f.notrusts = tdEl('filter_notrusts').classList.contains('on') ? 1 : 0;  // saved with presets
+  for (const k of Object.keys(HIDE_TOGGLES)) f[k] = tdEl(`filter_${k}`).classList.contains('on') ? 1 : 0;  // saved with presets
   return f;
 }
 
-function tdSetTrusts(hide){
-  const b = tdEl('filter_notrusts');
+/* Show/hide toggle buttons in Quant Filters (key → label) */
+const HIDE_TOGGLES = { notrusts: 'Investment trusts', noselling: 'Insider sellers' };
+function tdSetHide(k, hide){
+  const b = tdEl(`filter_${k}`);
   b.classList.toggle('on', !!hide);
-  b.textContent = hide ? 'Investment trusts: hidden' : 'Investment trusts: shown';
+  b.textContent = `${HIDE_TOGGLES[k]}: ${hide ? 'hidden' : 'shown'}`;
 }
-function tdToggleTrusts(){
-  tdSetTrusts(!tdEl('filter_notrusts').classList.contains('on'));
+function tdToggleHide(k){
+  tdSetHide(k, !tdEl(`filter_${k}`).classList.contains('on'));
   if (tdScreenRows.length) tdRunScreen();
 }
 
@@ -847,7 +861,7 @@ async function tdRunScreen() {
   const body = {
     min_gm: f.gm, min_roce: f.roce, min_fcf: f.fcf, max_debt_equity: f.de,
     max_pegy: f.pegy, max_pe: f.pe, min_rating: f.rating, min_data: f.mindata, wiggle_room: f.wiggle,
-    hide_trusts: !!f.notrusts, min_buffett: f.buffett,
+    hide_trusts: !!f.notrusts, hide_selling: !!f.noselling, min_buffett: f.buffett,
   };
   const res = await fetch("/api/trading/screen", {
     method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)
@@ -940,7 +954,7 @@ function tdApplyPreset(name){
   const p = tdPresets[name];
   if (!p) return;
   for (const [k, v] of Object.entries(p)) {
-    if (k === 'notrusts') { tdSetTrusts(v); continue; }
+    if (k in HIDE_TOGGLES) { tdSetHide(k, v); continue; }
     const s = tdEl(`filter_${k}`), l = tdEl(`lbl_${k}`);
     if (s && v != null) { s.value = v; if (l) l.innerText = s.value; }
   }
@@ -1019,7 +1033,8 @@ async function tdAdminFetch(url, opts = {}){
 }
 
 function tdOpenTicker(sym){
-  tdTab('market', tdEl('td-tab-btn-market'));
+  // Opening a stock goes to the top of Market Data; the list you came from keeps its place
+  tdTab('market', tdEl('td-tab-btn-market'), tdEl('td-app').offsetTop);
   tdSearch(sym);
 }
 
