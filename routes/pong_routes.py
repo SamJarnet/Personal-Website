@@ -17,12 +17,49 @@ MAX_STEPS_PER_CALL = 6  # client catch-up cap per request
 MODES = ("ai", "human", "two")
 
 model = None
-if os.path.exists(f"{MODEL_PATH}.zip"):
-    try:
-        from stable_baselines3 import PPO
-        model = PPO.load(MODEL_PATH, device="cpu")
-    except Exception as e:
-        print(f"Error loading pong PPO model: {e}")
+_model_tried = False
+_model_lock = Lock()
+
+
+def get_model():
+    """Load the PPO model on first use, not at import, so a model problem can
+    never stop the whole site from booting.
+
+    The zip was saved on Python 3.14 and contains cloudpickled objects
+    (schedules, spaces, rollout state). Unpickling those on the Pi's older
+    Python segfaults, so they are all supplied here instead and only the
+    network weights are read from the file. Prediction is unaffected."""
+    global model, _model_tried
+    if _model_tried:
+        return model
+    with _model_lock:
+        if _model_tried:
+            return model
+        _model_tried = True
+        if not os.path.exists(f"{MODEL_PATH}.zip"):
+            print("Pong model not found")
+            return None
+        try:
+            from gymnasium import spaces
+            from stable_baselines3 import PPO
+            from stable_baselines3.common.policies import ActorCriticPolicy
+            safe_objects = {
+                "policy_class": ActorCriticPolicy,
+                "observation_space": spaces.Box(-np.inf, np.inf, (8,), np.float32),
+                "action_space": spaces.Discrete(5),
+                "learning_rate": 0.0,
+                "lr_schedule": lambda _: 0.0,
+                "clip_range": lambda _: 0.0,
+                "_last_obs": None,
+                "_last_episode_starts": None,
+                "ep_info_buffer": None,
+                "ep_success_buffer": None,
+                "rollout_buffer_class": None,
+            }
+            model = PPO.load(MODEL_PATH, device="cpu", custom_objects=safe_objects)
+        except Exception as e:
+            print(f"Error loading pong PPO model: {e}")
+        return model
 
 games = OrderedDict()
 games_lock = Lock()
@@ -49,6 +86,7 @@ def ai_action(p, right_only=False):
     """Sample an action from the PPO policy. With right_only the agent may only
     move the right paddle (the human owns the left), so actions 1/2 are masked
     out and the remaining probabilities renormalised."""
+    model = get_model()
     if model is None:
         return 0
     obs = get_obs(p)
@@ -140,7 +178,7 @@ def pong_page():
 def pong_step():
     body = request.get_json(silent=True) or {}
     mode = body.get("mode") if body.get("mode") in MODES else "ai"
-    if mode != "two" and model is None:
+    if mode != "two" and get_model() is None:
         return jsonify({"error": "Pong model not found on the server"}), 503
     try:
         steps = int(body.get("steps", 1))
