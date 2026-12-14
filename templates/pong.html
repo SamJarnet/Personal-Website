@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Pong RL Agent{% endblock %}
+
+{% block extra_head %}
+<style>
+    .pong-wrap { max-width: 1000px; }
+    #pongCanvas { width: 100%; max-width: 600px; aspect-ratio: 1 / 1; background: #0d1117; border-radius: 8px; display: block; margin: 0 auto; touch-action: none; }
+    .pong-panel { background: #161b22; border: 1px solid #30363d; border-radius: 8px; color: #c9d1d9; }
+    .pong-row { display: flex; justify-content: space-between; font-family: monospace; }
+    .pong-score { font-family: monospace; font-size: 2.2rem; text-align: center; letter-spacing: .3rem; }
+    .pong-keys kbd { background: #30363d; }
+    .touch-pad { display: none; }
+    @media (hover: none) { .mode-human .touch-pad { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container pong-wrap my-4" id="pongWrap">
+    <h1 class="text-center mb-1">Pong RL Agent</h1>
+    <p class="text-center text-secondary mb-4">A PPO agent trained on my own pong physics engine. Watch it play itself, or play against it.</p>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <canvas id="pongCanvas" width="600" height="600"></canvas>
+            <div class="touch-pad mt-3" style="max-width:600px;margin:0 auto">
+                <button class="btn btn-outline-light py-3" data-touch="1">▲ Up</button>
+                <button class="btn btn-outline-light py-3" data-touch="-1">▼ Down</button>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="pong-panel p-3">
+                <div class="pong-score" id="pongScore">0 : 0</div>
+                <div class="d-flex justify-content-between small text-secondary mb-2">
+                    <span id="leftName">AI</span><span id="rightName">AI</span>
+                </div>
+                <hr class="border-secondary">
+                <div class="pong-row mb-1"><span>Rally:</span><span id="pongRally" class="text-info">0</span></div>
+                <div class="pong-row mb-1"><span>Ball speed:</span><span id="pongSpeed" class="text-info">0.00</span></div>
+                <div class="pong-row mb-3"><span>Status:</span><span id="pongStatus" class="text-success">Running</span></div>
+
+                <label class="form-label small text-secondary mb-1">Mode</label>
+                <div class="btn-group w-100 mb-3" role="group">
+                    <button class="btn btn-outline-info active" data-mode="ai">AI vs AI</button>
+                    <button class="btn btn-outline-info" data-mode="human">You vs AI</button>
+                    <button class="btn btn-outline-info" data-mode="two">2 Player</button>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-warning" id="pauseBtn">Pause (Space)</button>
+                    <button class="btn btn-primary" id="resetBtn">Reset</button>
+                </div>
+
+                <div class="pong-keys small text-secondary mt-3" id="pongHelp"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const canvas = document.getElementById("pongCanvas");
+    const ctx = canvas.getContext("2d");
+    const STEP_MS = 16;            // engine dt is 0.016s
+    const MAX_STEPS = 6;
+    const HELP = {
+        ai: "The agent controls both paddles with a single action each step.",
+        human: "You are the left paddle: <kbd>W</kbd>/<kbd>S</kbd> or <kbd>↑</kbd>/<kbd>↓</kbd>. The agent plays the right.",
+        two: "Left: <kbd>W</kbd>/<kbd>S</kbd> &nbsp; Right: <kbd>↑</kbd>/<kbd>↓</kbd>",
+    };
+    const NAMES = { ai: ["AI", "AI"], human: ["You", "AI"], two: ["Player 1", "Player 2"] };
+
+    let mode = "ai", gameId = null, state = null, paused = false, resetNext = false;
+    let inFlight = false, last = performance.now(), acc = 0;
+    const keys = new Set();
+    let touchDir = 0;
+
+    function dirs() {
+        const w = keys.has("w") - keys.has("s");
+        const arrows = keys.has("arrowup") - keys.has("arrowdown");
+        if (mode === "two") return { left: w, right: arrows };
+        return { left: (w || arrows || touchDir), right: 0 };
+    }
+
+    async function tick(steps) {
+        inFlight = true;
+        try {
+            const res = await fetch("/api/pong/step", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ game_id: gameId, mode, steps, reset: resetNext, ...dirs() }),
+            });
+            resetNext = false;
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || res.statusText);
+            gameId = data.game_id;
+            state = data;
+            setStatus(paused ? "Paused" : "Running", paused ? "text-warning" : "text-success");
+        } catch (e) {
+            setStatus(e.message, "text-danger");
+            paused = true;
+            updatePause();
+        } finally {
+            inFlight = false;
+        }
+    }
+
+    function setStatus(text, cls) {
+        const el = document.getElementById("pongStatus");
+        el.textContent = text;
+        el.className = cls;
+    }
+
+    function loop(now) {
+        acc += Math.min(now - last, 250);
+        last = now;
+        if (!paused && !inFlight) {
+            const steps = Math.min(Math.floor(acc / STEP_MS), MAX_STEPS);
+            if (steps > 0 || !state) {
+                acc -= steps * STEP_MS;
+                tick(steps);
+            }
+        }
+        if (paused || acc > STEP_MS * MAX_STEPS) acc = 0;  // don't bank time while paused or lagging
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    function draw() {
+        const W = canvas.width, H = canvas.height, s = W / 10;
+        ctx.fillStyle = "#0d1117";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#30363d";
+        ctx.setLineDash([10, 12]);
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
+        ctx.setLineDash([]);
+        if (!state) return;
+
+        const ph = state.paddle_height;
+        // Engine y points up and paddle positions are their bottom-left corner
+        const paddle = (p, colour) => {
+            ctx.fillStyle = colour;
+            ctx.fillRect(p[0] * s, (10 - p[1] - ph) * s, 0.5 * s, ph * s);
+        };
+        paddle(state.left, "#58a6ff");
+        paddle(state.right, "#f78166");
+
+        const bx = Math.min(Math.max(state.ball[0], 0), 10) * s;
+        const by = (10 - Math.min(Math.max(state.ball[1], 0), 10)) * s;
+        ctx.fillStyle = "#e6edf3";
+        ctx.beginPath(); ctx.arc(bx, by, 0.13 * s, 0, Math.PI * 2); ctx.fill();
+
+        document.getElementById("pongScore").textContent = `${state.score[0]} : ${state.score[1]}`;
+        document.getElementById("pongRally").textContent = state.rally;
+        document.getElementById("pongSpeed").textContent = state.speed.toFixed(2);
+    }
+
+    function setMode(m) {
+        mode = m;
+        document.getElementById("pongWrap").className = `container pong-wrap my-4 mode-${m}`;
+        document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+        document.getElementById("pongHelp").innerHTML = HELP[m];
+        [document.getElementById("leftName").textContent, document.getElementById("rightName").textContent] = NAMES[m];
+        resetNext = true;
+        if (paused) { paused = false; updatePause(); }
+    }
+
+    function updatePause() {
+        document.getElementById("pauseBtn").textContent = paused ? "Resume (Space)" : "Pause (Space)";
+        if (paused && state) setStatus("Paused", "text-warning");
+    }
+
+    document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+    document.getElementById("pauseBtn").addEventListener("click", () => { paused = !paused; updatePause(); });
+    document.getElementById("resetBtn").addEventListener("click", () => { resetNext = true; paused = false; updatePause(); });
+
+    const GAME_KEYS = ["w", "s", "arrowup", "arrowdown", " "];
+    window.addEventListener("keydown", e => {
+        const k = e.key.toLowerCase();
+        if (e.target.closest("input, textarea")) return;
+        if (GAME_KEYS.includes(k)) e.preventDefault();
+        if (k === " " && !e.repeat) { paused = !paused; updatePause(); }
+        else keys.add(k);
+    });
+    window.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+    window.addEventListener("blur", () => keys.clear());
+
+    document.querySelectorAll("[data-touch]").forEach(b => {
+        b.addEventListener("pointerdown", () => { touchDir = +b.dataset.touch; });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => { touchDir = 0; }));
+    });
+
+    setMode("ai");
+    requestAnimationFrame(loop);
+})();
+</script>
+{% endblock %}
